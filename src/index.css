@@ -68,8 +68,3 @@ a,
 button {
   -webkit-tap-highlight-color: transparent;
 }
-
-.preview-frame-light {
-  color-scheme: light;
-  background-color: #ffffff;
-}

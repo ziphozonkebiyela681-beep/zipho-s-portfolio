@@ -16,7 +16,7 @@ const STUDIO_FACTS = [
   { label: 'Studio', value: 'Roderick & Ellen', accent: false },
   { label: 'Independent Practice', value: '1 Year', accent: true },
   { label: 'Prior Agency Experience', value: '2 Years', accent: false },
-  { label: 'Collaboration', value: 'Remote · Gauteng & Nationwide', accent: false },
+  { label: 'Collaboration', value: 'Remote Nationwide', accent: false },
 ];
 
 export function AboutSection({ onOpenContact }: AboutSectionProps) {
@@ -66,8 +66,8 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
                 id="about-heading"
                 className="font-display font-semibold tracking-[-0.02em] leading-[1.04] text-[clamp(2.1rem,6vw,3.5rem)] text-balance text-[#FAF6EC] mb-8 sm:mb-10"
               >
-                Building Digital Presence Across{' '}
-                <span className="italic text-[#F5D76E]">Gauteng &amp; Beyond</span>
+                Building Digital Presence{' '}
+                <span className="italic text-[#F5D76E]">Remote Nationwide</span>
               </h2>
             </motion.div>
 
@@ -133,7 +133,7 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                 className="font-display text-2xl sm:text-[1.8rem] leading-[1.42] text-[#FAF6EC] font-normal"
               >
-                I partner with businesses across Gauteng and throughout South Africa to
+                I partner with businesses everywhere—working remotely nationwide to
                 establish a credible, lasting digital appearance online.
               </motion.p>
 

@@ -1,13 +1,18 @@
-import { useState } from 'react';
-import { ArrowUpRight, Eye, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { SitePreviewModal, type PreviewProject } from './SitePreviewModal';
 
 interface WorkSectionProps {
   onOpenContact: () => void;
 }
 
-const PROJECTS: PreviewProject[] = [
+interface PortfolioProject {
+  index: string;
+  name: string;
+  url: string;
+  displayUrl: string;
+}
+
+const PROJECTS: PortfolioProject[] = [
   {
     index: '01',
     name: "Granny's Kitchen",
@@ -41,7 +46,6 @@ const PROJECTS: PreviewProject[] = [
 ];
 
 export function WorkSection({ onOpenContact }: WorkSectionProps) {
-  const [activeProject, setActiveProject] = useState<PreviewProject | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -89,8 +93,7 @@ export function WorkSection({ onOpenContact }: WorkSectionProps) {
             className="text-sm sm:text-base text-[#FAF6EC]/70 max-w-md leading-relaxed"
           >
             A sample of live websites designed, developed, and maintained for businesses
-            under Roderick &amp; Ellen. Select any project to preview it in full original
-            clarity on any device.
+            under Roderick &amp; Ellen. Select any project to open the live site directly.
           </motion.p>
         </div>
 
@@ -112,12 +115,13 @@ export function WorkSection({ onOpenContact }: WorkSectionProps) {
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
-              <div className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 py-6 sm:py-8 px-2 sm:px-6 -mx-2 sm:-mx-6 rounded-sm hover:bg-[#140E21]/85 transition-colors duration-150">
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  className="flex items-baseline gap-4 sm:gap-8 min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5D76E] rounded-sm"
-                >
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 py-6 sm:py-8 px-2 sm:px-6 -mx-2 sm:-mx-6 rounded-sm hover:bg-[#140E21]/85 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D76E]"
+              >
+                <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
                   <span className="text-xs sm:text-sm font-medium tabular-nums text-[#F5D76E]/80 shrink-0">
                     {project.index}
                   </span>
@@ -133,30 +137,16 @@ export function WorkSection({ onOpenContact }: WorkSectionProps) {
                       <span className="whitespace-nowrap">Live Website</span>
                     </div>
                   </div>
-                </button>
-
-                <div className="flex items-center gap-4 pl-8 sm:pl-0 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProject(project)}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#F5D76E] hover:text-[#FAEAA8] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5D76E]"
-                  >
-                    <Eye className="w-4 h-4" aria-hidden="true" />
-                    <span>View Site</span>
-                  </button>
-
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${project.name} in a new browser tab`}
-                    title="Open in new tab"
-                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[#FAF6EC]/70 hover:text-[#F5D76E] border border-[#4C1D95]/50 hover:border-[#F5D76E]/50 rounded-sm transition-colors duration-150 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5D76E]"
-                  >
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
                 </div>
-              </div>
+
+                <div className="flex items-center gap-2 pl-8 sm:pl-0 min-h-[44px] text-xs sm:text-sm font-medium text-[#FAF6EC]/80 group-hover:text-[#F5D76E] transition-colors duration-150 whitespace-nowrap shrink-0">
+                  <span>Visit Site</span>
+                  <ArrowUpRight
+                    className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </div>
+              </a>
             </motion.li>
           ))}
         </ul>
@@ -192,11 +182,6 @@ export function WorkSection({ onOpenContact }: WorkSectionProps) {
           </button>
         </motion.div>
       </div>
-
-      <SitePreviewModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
     </section>
   );
 }
