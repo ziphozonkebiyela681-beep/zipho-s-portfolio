@@ -63,3 +63,13 @@
     drop-shadow(0 4px 0 #2e1065)
     drop-shadow(0 12px 24px rgba(139, 92, 246, 0.32));
 }
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.preview-frame-light {
+  color-scheme: light;
+  background-color: #ffffff;
+}
