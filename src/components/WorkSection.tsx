@@ -1,5 +1,6 @@
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { SpinningGlobe } from './SpinningGlobe';
 
 interface WorkSectionProps {
   onOpenContact: () => void;
@@ -15,33 +16,33 @@ interface PortfolioProject {
 const PROJECTS: PortfolioProject[] = [
   {
     index: '01',
-    name: "Granny's Kitchen",
-    url: 'https://grannys-kitchen-fawn.vercel.app/',
-    displayUrl: 'grannys-kitchen-fawn.vercel.app',
-  },
-  {
-    index: '02',
-    name: "Mnyovu's Sneaker Wash",
-    url: 'https://mnyovus-sneaker-wash-1-19c5.vercel.app/',
-    displayUrl: 'mnyovus-sneaker-wash-1-19c5.vercel.app',
-  },
-  {
-    index: '03',
     name: 'Coconut Lifestyle',
     url: 'https://coconut-lifestyle.vercel.app/',
     displayUrl: 'coconut-lifestyle.vercel.app',
   },
   {
-    index: '04',
+    index: '02',
     name: 'Patapata',
     url: 'https://patapata-ujjj.vercel.app/',
     displayUrl: 'patapata-ujjj.vercel.app',
   },
   {
-    index: '05',
+    index: '03',
     name: 'Music Soul Food',
     url: 'https://music-soul-food-jg68.vercel.app/',
     displayUrl: 'music-soul-food-jg68.vercel.app',
+  },
+  {
+    index: '04',
+    name: "Granny's Kitchen",
+    url: 'https://grannys-kitchen-fawn.vercel.app/',
+    displayUrl: 'grannys-kitchen-fawn.vercel.app',
+  },
+  {
+    index: '05',
+    name: "Mnyovu's Sneaker Wash",
+    url: 'https://mnyovus-sneaker-wash-1-19c5.vercel.app/',
+    displayUrl: 'mnyovus-sneaker-wash-1-19c5.vercel.app',
   },
 ];
 
@@ -121,16 +122,20 @@ export function WorkSection({ onOpenContact }: WorkSectionProps) {
                 rel="noopener noreferrer"
                 className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 py-6 sm:py-8 px-3 sm:px-6 rounded-sm hover:bg-[#140E21]/85 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D76E]"
               >
-                <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
+                <div className="flex items-center gap-3.5 sm:gap-6 min-w-0">
                   <span className="text-xs sm:text-sm font-medium tabular-nums text-[#F5D76E]/80 shrink-0">
                     {project.index}
                   </span>
+                  <SpinningGlobe
+                    initialPhase={idx * 0.75}
+                    label={`${project.name} rotating globe`}
+                  />
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[clamp(1.75rem,7vw,2.65rem)] font-bold tracking-tight leading-[1.12] pb-1 text-royal-silver-3d break-words">
+                    <h3 className="font-display text-[clamp(1.6rem,6.5vw,2.65rem)] font-bold tracking-tight leading-[1.12] pb-1 text-royal-silver-3d break-words">
                       {project.name}
                     </h3>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#FAF6EC]/55">
-                      <span className="truncate max-w-[220px] sm:max-w-md">
+                      <span className="truncate max-w-[200px] sm:max-w-md">
                         {project.displayUrl}
                       </span>
                       <span aria-hidden="true">·</span>

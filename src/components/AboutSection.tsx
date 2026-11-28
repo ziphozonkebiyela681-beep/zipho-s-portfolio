@@ -11,6 +11,8 @@ const WHATSAPP_FORMATTED = '072 314 7152';
 const WHATSAPP_URL =
   'https://wa.me/27723147152?text=Hi%20Zipho%2C%20I%27d%20like%20to%20enquire%20about%20creating%20or%20managing%20a%20website%20for%20my%20business.';
 const TIKTOK_URL = 'https://www.tiktok.com/@roderick_and_ellen';
+const BADGE_SRC =
+  '/assets/aistudio/WhatsApp_Image_2026-11-28_at_10.11.03_AM_90e4ea80.jpeg';
 
 const STUDIO_FACTS = [
   { label: 'Studio', value: 'Roderick & Ellen', accent: false },
@@ -21,6 +23,7 @@ const STUDIO_FACTS = [
 
 export function AboutSection({ onOpenContact }: AboutSectionProps) {
   const [copied, setCopied] = useState(false);
+  const [badgeError, setBadgeError] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   const handleCopyNumber = async () => {
@@ -123,36 +126,65 @@ export function AboutSection({ onOpenContact }: AboutSectionProps) {
             </dl>
           </div>
 
-          {/* Right Column: Narrative Paragraph (from Right) & Direct WhatsApp Contact (from Left) */}
+          {/* Right Column: Narrative Paragraph + Badge on the Right & Direct WhatsApp Contact */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-8 sm:gap-10">
-            <div className="space-y-5 sm:space-y-6">
-              <motion.p
+            <div className="flex flex-col sm:flex-row items-start justify-between gap-6 sm:gap-8">
+              <div className="space-y-5 sm:space-y-6 flex-1 min-w-0">
+                <motion.p
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: 40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-display text-2xl sm:text-[1.8rem] leading-[1.42] text-[#FAF6EC] font-normal"
+                >
+                  I partner with businesses everywhere—working remotely nationwide to
+                  establish a credible, lasting digital appearance online.
+                </motion.p>
+
+                <motion.p
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -36 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-sm sm:text-lg leading-[1.78] text-[#FAF6EC]/80 max-w-xl"
+                >
+                  Working primarily remotely with clients across the country, I bring
+                  hands-on reliability from two years spent working inside an established
+                  company before founding my own studio,{' '}
+                  <span className="text-[#F5D76E] font-medium">Roderick &amp; Ellen</span>.
+                  Over the past year under my own banner, I have been designing,
+                  building, and running websites for growing companies—handling everything
+                  from launching a polished first impression to keeping their online
+                  presence sharp, fast, and dependable every day.
+                </motion.p>
+              </div>
+
+              <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, x: 40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display text-2xl sm:text-[1.8rem] leading-[1.42] text-[#FAF6EC] font-normal"
+                transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="shrink-0 w-40 sm:w-44 lg:w-48 aspect-square rounded-sm overflow-hidden border border-[#F5D76E]/35 bg-[#140E21] shadow-[0_18px_36px_rgba(0,0,0,0.65)]"
               >
-                I partner with businesses everywhere—working remotely nationwide to
-                establish a credible, lasting digital appearance online.
-              </motion.p>
-
-              <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, x: -36 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="text-sm sm:text-lg leading-[1.78] text-[#FAF6EC]/80 max-w-2xl"
-              >
-                Working primarily remotely with clients across the country, I bring
-                hands-on reliability from two years spent working inside an established
-                company before founding my own studio,{' '}
-                <span className="text-[#F5D76E] font-medium">Roderick &amp; Ellen</span>.
-                Over the past year under my own banner, I have been designing,
-                building, and running websites for growing companies—handling everything
-                from launching a polished first impression to keeping their online
-                presence sharp, fast, and dependable every day.
-              </motion.p>
+                {badgeError ? (
+                  <div className="w-full h-full flex flex-col items-center justify-center bg-[#27104E] text-[#FAF6EC] p-4 text-center">
+                    <span className="font-display text-4xl font-semibold text-[#F5D76E]">
+                      RE
+                    </span>
+                    <span className="mt-1 text-xs text-[#FAF6EC]/75">
+                      Roderick &amp; Ellen
+                    </span>
+                  </div>
+                ) : (
+                  <img
+                    src={BADGE_SRC}
+                    alt="Roderick and Ellen royal purple wax seal crest"
+                    referrerPolicy="no-referrer"
+                    onError={() => setBadgeError(true)}
+                    className="w-full h-full object-cover object-center"
+                  />
+                )}
+              </motion.div>
             </div>
 
             {/* Single-Elevation Direct WhatsApp Enquiry Surface (slides in from Right) */}
