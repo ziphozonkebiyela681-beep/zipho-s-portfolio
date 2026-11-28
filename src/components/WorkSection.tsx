@@ -119,7 +119,7 @@ export function WorkSection({ onOpenContact }: WorkSectionProps) {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 py-6 sm:py-8 px-2 sm:px-6 -mx-2 sm:-mx-6 rounded-sm hover:bg-[#140E21]/85 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D76E]"
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-8 py-6 sm:py-8 px-3 sm:px-6 rounded-sm hover:bg-[#140E21]/85 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5D76E]"
               >
                 <div className="flex items-baseline gap-4 sm:gap-8 min-w-0">
                   <span className="text-xs sm:text-sm font-medium tabular-nums text-[#F5D76E]/80 shrink-0">
