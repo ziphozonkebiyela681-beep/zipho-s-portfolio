@@ -28,18 +28,24 @@ const PROJECTS: PortfolioProject[] = [
   },
   {
     index: '03',
+    name: 'Maluti Hoogland Poultry',
+    url: 'https://maluti-poutry-businesss-ruyy.vercel.app/#products',
+    displayUrl: 'maluti-poutry-businesss-ruyy.vercel.app',
+  },
+  {
+    index: '04',
     name: 'Music Soul Food',
     url: 'https://music-soul-food-jg68.vercel.app/',
     displayUrl: 'music-soul-food-jg68.vercel.app',
   },
   {
-    index: '04',
+    index: '05',
     name: "Granny's Kitchen",
     url: 'https://grannys-kitchen-fawn.vercel.app/',
     displayUrl: 'grannys-kitchen-fawn.vercel.app',
   },
   {
-    index: '05',
+    index: '06',
     name: "Mnyovu's Sneaker Wash",
     url: 'https://mnyovus-sneaker-wash-1-19c5.vercel.app/',
     displayUrl: 'mnyovus-sneaker-wash-1-19c5.vercel.app',

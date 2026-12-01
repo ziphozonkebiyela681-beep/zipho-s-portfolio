@@ -3,7 +3,7 @@ import { ArrowRight, MapPin, MessageCircle } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 interface EntryHeroProps {
-  onEnterSections: (sectionId?: 'about' | 'work' | 'contact') => void;
+  onEnterSections: (sectionId?: 'about' | 'work' | 'packages' | 'contact') => void;
   onOpenContact: () => void;
 }
 
@@ -19,7 +19,7 @@ export function EntryHero({ onEnterSections, onOpenContact }: EntryHeroProps) {
 
   const handleSectionClick = (
     event: MouseEvent<HTMLAnchorElement>,
-    sectionId: 'about' | 'work' | 'contact',
+    sectionId: 'about' | 'work' | 'packages' | 'contact',
   ) => {
     event.preventDefault();
     onEnterSections(sectionId);
@@ -61,6 +61,13 @@ export function EntryHero({ onEnterSections, onOpenContact }: EntryHeroProps) {
               className="hover:text-[#F5D76E] transition-colors duration-150 whitespace-nowrap shrink-0"
             >
               Work
+            </a>
+            <a
+              href="#packages"
+              onClick={(e) => handleSectionClick(e, 'packages')}
+              className="hover:text-[#F5D76E] transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              Packages
             </a>
             <a
               href="#contact"
